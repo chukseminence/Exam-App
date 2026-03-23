@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mock Exam App</title>
+  <link rel="stylesheet" href="/certificate.css">
+  <link rel="stylesheet" href="/quize.css">
+  
+</head>
+<body>
+    <ul>
+        <li><a href="/index.html">QUIZE</a></li>
+        <li>
+            <a href="#">MOCK EXAM<img class="drop" src="/images/arrow_drop_down_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" alt=""> </a>
+            <ul class="dropdown">
+                <li><a href="#">START EXAM</a></li>
+                
+                
+
+
+            </ul>
+        </li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Conact Us</a></li>
+    </ul>
+
+<div class="app">
+  <h2 id="question">Question text</h2>
+  <div class="answers" id="answers"></div>
+  <div class="explanation" id="explanation"></div>
+  <button class="next-btn" id="nextBtn">Next Question</button>
+</div>
+
+<script>
+const questions = [
+  {
+    question: "whats addition of 2 and 2?",
+    answers: ["3", "4", "5", "6"],
+    correct: 1,
+    explanation: "2 + 2 equals 4 because addition combines the values."
+  },
+  {
+    question: "What is the capital of France?",
+    answers: ["Berlin", "Madrid", "Paris", "Rome"],
+    correct: 2,
+    explanation: "Paris is the capital city of France."
+  },
+  {
+    question: "Which planet is known as the Red Planet?",
+    answers: ["Earth", "Mars", "Jupiter", "Venus"],
+    correct: 1,
+    explanation: "Mars is called the Red Planet due to its reddish appearance."
+  },
+
+   {
+        question: "What is 5 + 7?",
+        answers: ["10", "11", "12", "13"],
+        correct: 2,
+        explanation: "5 + 7 = 12"
+      },
+      {
+        question: "Solve: 9 × 3",
+        answers: ["27", "21", "24", "26"],
+        correct: 0,
+        explanation: "9 multiplied by 3 equals 27"
+      },
+      {
+        question: "What is 15 ÷ 3?",
+        answers: ["4", "5", "6", "3"],
+        correct: 1,
+        explanation: "15 divided by 3 equals 5"
+      }
+];
+
+let currentQuestion = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const explanationEl = document.getElementById("explanation");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion() {
+  const q = questions[currentQuestion];
+  questionEl.textContent = q.question;
+  answersEl.innerHTML = "";
+  explanationEl.style.display = "none";
+  nextBtn.style.display = "none";
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => selectAnswer(index, btn);
+    answersEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(index, btn) {
+  const q = questions[currentQuestion];
+  const buttons = answersEl.querySelectorAll("button");
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) {
+      b.classList.add("correct");
+    } else if (i === index) {
+      b.classList.add("wrong");
+    }
+  });
+
+  explanationEl.textContent = q.explanation;
+  explanationEl.style.display = "block";
+  nextBtn.style.display = "block";
+}
+
+nextBtn.onclick = () => {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    questionEl.textContent = "Exam Finished!";
+    answersEl.innerHTML = "";
+    explanationEl.textContent = "You have completed the mock exam.";
+    explanationEl.style.display = "block";
+    nextBtn.style.display = "none";
+  }
+};
+
+loadQuestion();
+</script>
+
+</body>
+</html>
